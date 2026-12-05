@@ -5,13 +5,13 @@ image:
   # Written back by ci-deploy.yml after each release. 0.0.0 = not released yet.
   tag: "0.0.0"
 
-publicBaseUrl: https://gemini-research.sustago.io
+publicBaseUrl: https://gemini-research.sustago.de
 
 ingress:
   enabled: true
   # Traefik serves this class through its ingress-nginx compatibility provider
   className: nginx
-  host: gemini-research.sustago.io
+  host: gemini-research.sustago.de
   annotations:
     kubernetes.io/tls-acme: "true"
     nginx.ingress.kubernetes.io/ssl-redirect: "true"
