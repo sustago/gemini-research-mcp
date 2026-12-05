@@ -101,7 +101,7 @@ async def source_list(candidate: genai_types.Candidate) -> str:
     async with httpx.AsyncClient(timeout=5) as http:
         urls = await asyncio.gather(*(resolve(http, web.uri) for web in webs))
     titles: dict[str, str] = {}
-    for web, url in zip(webs, urls):
+    for web, url in zip(webs, urls, strict=True):
         titles.setdefault(url, web.title or url)
     return "\n\n**Sources:**\n" + "\n".join(f"- [{title}]({url})" for url, title in titles.items())
 

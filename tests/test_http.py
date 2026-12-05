@@ -43,9 +43,7 @@ def test_health_is_public(client):
 
 
 def test_mcp_requires_token(client):
-    response = client.post(
-        "/mcp", json=INITIALIZE, headers={"Accept": "application/json, text/event-stream"}
-    )
+    response = client.post("/mcp", json=INITIALIZE, headers={"Accept": "application/json, text/event-stream"})
 
     assert response.status_code == 401
     assert "www-authenticate" in response.headers
