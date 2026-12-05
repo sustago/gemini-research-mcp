@@ -2,8 +2,10 @@
 
 image:
   repository: ghcr.io/sustago/gemini-research-mcp
+  # Pin a release (e.g. "1.0.0") for reproducible deploys. With "latest" the image is pulled on every
+  # pod start, otherwise only when missing.
   tag: "latest"
-  pullPolicy: IfNotPresent
+  pullPolicy: ""
 
 # Public HTTPS address of the server, without a trailing slash. The GitHub OAuth App's
 # callback URL is <publicBaseUrl>/auth/callback. Empty: https://<ingress.host>.
