@@ -1,25 +1,19 @@
 """Smoke test: start the server over stdio like an MCP client does. Needs no valid API key."""
 
 import asyncio
-import os
-import sys
 from pathlib import Path
 
-from mcp import ClientSession, StdioServerParameters
-from mcp.client.stdio import stdio_client
+from fastmcp import Client
+from fastmcp.client.transports import PythonStdioTransport
 
 SERVER = Path(__file__).parent.parent / "server.py"
 
 
 async def list_tools() -> dict:
-    params = StdioServerParameters(
-        command=sys.executable,
-        args=[str(SERVER)],
-        env={**os.environ, "GEMINI_API_KEY": "dummy"},
-    )
-    async with stdio_client(params) as (read, write), ClientSession(read, write) as session:
-        await session.initialize()
-        return {tool.name: tool for tool in (await session.list_tools()).tools}
+    # Only the API key: stdio mode must not need any of the HTTP settings
+    transport = PythonStdioTransport(SERVER, env={"GEMINI_API_KEY": "dummy"})
+    async with Client(transport) as client:
+        return {tool.name: tool for tool in await client.list_tools()}
 
 
 def test_tools_are_listed():

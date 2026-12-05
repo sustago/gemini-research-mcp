@@ -2,10 +2,10 @@
 name = "gemini-research-mcp"
 version = "1.0.0"
 description = "MCP server for web research through Gemini with Google Search grounding"
-requires-python = ">=3.11"
+requires-python = ">=3.11,<4"
 license = "MIT"
 dependencies = [
-    "mcp (>=2.3,<3)",
+    "fastmcp (>=4.2,<5)",
     "google-genai (>=1.20,<2)",
     "python-dotenv (>=1.0,<2)",
     "httpx (>=0.28,<1)",
@@ -22,3 +22,6 @@ build-backend = "poetry.core.masonry.api"
 dev = [
     "pytest (>=9,<10)"
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

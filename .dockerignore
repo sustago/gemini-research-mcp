@@ -1,0 +1,11 @@
+.env
+.venv
+.git
+.github
+.pytest_cache
+.superpowers
+__pycache__
+*.pyc
+docs
+k8s
+tests

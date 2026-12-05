@@ -1,0 +1,10 @@
+# SOPS configuration: encrypts the Helm secret values with age.
+#
+# Private key: password manager ("SOPS age – gemini-research-mcp prod") and the GitHub secret
+# SOPS_AGE_KEY_PROD, never in the repository. No encrypted_regex: only leaf values are encrypted,
+# the YAML structure stays readable in diffs.
+#
+# Edit:  sops k8s/helm/secrets_prod.enc.yaml
+creation_rules:
+  - path_regex: k8s/helm/secrets_prod\.enc\.yaml$
+    age: age1sc0e39yqq0c4nvtynqs586xfapug58x7mflhmwxl929n0fumcsys8alhff

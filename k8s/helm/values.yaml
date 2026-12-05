@@ -1,0 +1,44 @@
+# Defaults for any deployment. Override per environment with your own values file.
+
+image:
+  repository: ghcr.io/sustago/gemini-research-mcp
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+# Public HTTPS address of the server, without a trailing slash. The GitHub OAuth App's
+# callback URL is <publicBaseUrl>/auth/callback. Empty: https://<ingress.host>.
+publicBaseUrl: ""
+
+# Gemini model. Empty: the server's default.
+geminiModel: ""
+
+# Environment variables for the server, stored in a Secret. Required:
+#   GEMINI_API_KEY, GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, JWT_SIGNING_KEY, ALLOWED_GITHUB_USERS
+# Keep them out of git in plain text (e.g. SOPS, or pass a file with -f at install time).
+secrets: {}
+
+# Use a Secret you manage yourself instead of `secrets` (same keys).
+existingSecret: ""
+
+ingress:
+  enabled: false
+  className: ""
+  host: ""
+  annotations: {}
+
+# Holds the encrypted login store (registered clients, issued tokens). Without it, every
+# restart forces all clients to log in again.
+persistence:
+  enabled: true
+  size: 100Mi
+  storageClass: ""
+
+service:
+  port: 80
+
+resources:
+  requests:
+    cpu: 20m
+    memory: 128Mi
+  limits:
+    memory: 512Mi

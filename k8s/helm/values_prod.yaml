@@ -1,0 +1,21 @@
+# Sustago production deployment (namespace mcp-servers). Secrets: secrets_prod.enc.yaml (SOPS).
+
+image:
+  repository: ghcr.io/sustago/gemini-research-mcp
+  # Written back by ci-deploy.yml after each release. 0.0.0 = not released yet.
+  tag: "0.0.0"
+
+publicBaseUrl: https://gemini-research.sustago.io
+
+ingress:
+  enabled: true
+  # Traefik serves this class through its ingress-nginx compatibility provider
+  className: nginx
+  host: gemini-research.sustago.io
+  annotations:
+    kubernetes.io/tls-acme: "true"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+
+persistence:
+  storageClass: teutostack-ssd
