@@ -3,7 +3,7 @@
 image:
   repository: ghcr.io/sustago/gemini-research-mcp
   # Written back by ci-deploy.yml after each release. 0.0.0 = not released yet.
-  tag: "0.0.0"
+  tag: "1.0.0"
 
 publicBaseUrl: https://gemini-research.sustago.de
 
