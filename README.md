@@ -16,7 +16,7 @@ It runs in one of two ways:
 
 ## Requirements
 
-- A Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey). **Search grounding needs a project with billing enabled**: on the free tier `research` fails with `429`. Costs are per request, see [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing).
+- A Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey). **Search grounding needs a project with billing enabled**: on the free tier `research` fails with `429`. Costs are per request, see [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing). A [budget alert](https://cloud.google.com/billing/docs/how-to/budgets) on the project tells you early if usage runs away.
 - Local: Python ≥ 3.11 and [Poetry](https://python-poetry.org/docs/#installation) 2.x.
 - Remote: Docker or a Kubernetes cluster, a public HTTPS hostname, and a GitHub account to create an OAuth App.
 
@@ -100,6 +100,9 @@ docker run -d --name gemini-research -p 8000:8000 -v gemini-research-data:/data 
 The Helm chart in [`k8s/helm`](k8s/helm) deploys one replica with a 100 Mi volume for the login store, a Service and, if enabled, an Ingress. Create your own values file, for example `my-values.yaml`:
 
 ```yaml
+image:
+  tag: "1.0.0"            # a release from the GitHub releases page; "latest" is re-pulled on every pod start
+
 ingress:
   enabled: true
   className: nginx
@@ -135,7 +138,13 @@ Keep the file with the secrets out of git, or encrypt it (e.g. with [SOPS](https
 
   Then run `/mcp` in Claude Code and log in.
 
-The server accepts login redirects only to claude.ai, claude.com and local loopback addresses (used by Claude Code and other local clients). The GitHub login asks only for `read:user`. Client registration needs no login, so the server accepts at most 10 registrations per hour and forgets registrations that got no token within 7 days.
+### Security notes
+
+- Only the login flow, the OAuth metadata and `GET /health` answer without a token. `/mcp` needs a token from a GitHub account on the allowlist; other accounts see no tools and cannot call any.
+- The allowlist compares GitHub logins. A login that becomes free after a rename can be registered by someone else, so remove logins you no longer use.
+- The GitHub login asks only for `read:user`. The consent page stays on, so a client never gets a token without your confirmation.
+- Login redirects go only to claude.ai, claude.com and local loopback addresses (used by Claude Code and other local clients).
+- Client registration needs no login, as the MCP spec requires. The server accepts at most 10 registrations per hour and forgets registrations that got no token within 7 days.
 
 ## Troubleshooting
 
@@ -157,8 +166,11 @@ The server logs to stderr. In Claude Code, `/mcp` shows the connection status.
 
 ```bash
 poetry install
-poetry run pytest    # stdio smoke test, HTTP auth and configuration checks; no API key or network needed
+poetry run pytest                                    # no API key or network needed
+poetry run ruff check . && poetry run ruff format --check .
 ```
+
+The tests cover the stdio mode, the configuration checks, the HTTP login requirement and the allowlist end to end (GitHub and Gemini are stubbed). CI runs them on Python 3.11 to 3.15.
 
 `server.py` holds the tools and both transports, `Dockerfile` builds the image, `k8s/helm` is the chart.
 
