@@ -39,8 +39,6 @@ sops k8s/helm/secrets_prod.enc.yaml          # edit production secrets
 
 Beim nächsten passenden Anlass mit erledigen, danach Eintrag entfernen.
 
-- GitHub OAuth App anlegen und `GITHUB_CLIENT_ID`/`GITHUB_CLIENT_SECRET` in `secrets_prod.enc.yaml` eintragen
-  (stehen auf `CHANGE_ME`).
 - age-Key als Repo-Secret `SOPS_AGE_KEY_PROD` setzen. Gesichert ist er in 1Password, Tresor „Sustago“,
   Eintrag „age key gemini-research-mcp prod“.
 - Org-Secret `KUBECONFIG_RAW` für dieses Repo freigeben, falls noch nicht geschehen.
