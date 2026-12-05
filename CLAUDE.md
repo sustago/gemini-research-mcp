@@ -32,15 +32,14 @@ sops k8s/helm/secrets_prod.enc.yaml          # edit production secrets
 - Deploy jobs only run in `sustago/gemini-research-mcp`, so forks build and test but never deploy.
 - Secrets: `GEMINI_API_KEY`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `JWT_SIGNING_KEY`,
   `ALLOWED_GITHUB_USERS`. Changing `JWT_SIGNING_KEY` logs every client out. CI decrypts with the repo secret
-  `SOPS_AGE_KEY_PROD` and needs the org secret `KUBECONFIG_RAW`.
+  `SOPS_AGE_KEY_PROD` (backup in 1Password, vault "Sustago", item "age key gemini-research-mcp prod") and
+  needs the org secret `KUBECONFIG_RAW`.
 - GitHub OAuth App callback: `https://gemini-research.sustago.de/auth/callback`.
 
 ## Offene TODOs
 
 Beim nächsten passenden Anlass mit erledigen, danach Eintrag entfernen.
 
-- age-Key als Repo-Secret `SOPS_AGE_KEY_PROD` setzen. Gesichert ist er in 1Password, Tresor „Sustago“,
-  Eintrag „age key gemini-research-mcp prod“.
-- Org-Secret `KUBECONFIG_RAW` für dieses Repo freigeben, falls noch nicht geschehen.
+- Org-Secret `KUBECONFIG_RAW` für dieses Repo freigeben (Stand 05.12.2026 nicht freigegeben, Deploy schlägt sonst fehl).
 - Nach dem ersten Release das GHCR-Paket `gemini-research-mcp` auf öffentlich stellen (sonst kein Pull ohne
   Secret im Namespace `mcp-servers`).
