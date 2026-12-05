@@ -40,6 +40,4 @@ sops k8s/helm/secrets_prod.enc.yaml          # edit production secrets
 
 Beim nächsten passenden Anlass mit erledigen, danach Eintrag entfernen.
 
-- Org-Secret `KUBECONFIG_RAW` für dieses Repo freigeben (Stand 05.12.2026 nicht freigegeben, Deploy schlägt sonst fehl).
-- Nach dem ersten Release das GHCR-Paket `gemini-research-mcp` auf öffentlich stellen (sonst kein Pull ohne
-  Secret im Namespace `mcp-servers`).
+- (keine)
